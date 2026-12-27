@@ -59,11 +59,12 @@ p{margin:0}
 .hero{position:relative;overflow:hidden;background:
   radial-gradient(700px 420px at 85% -10%,rgba(157,255,46,.16),transparent 60%),
   linear-gradient(180deg,var(--bg2),var(--bg))}
-.hero .wrap{display:grid;gap:34px;padding:44px 0 54px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(157,255,46,.45);color:var(--neon);
+.hero .wrap{display:grid;gap:34px;padding:44px 0 54px;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:#0a0f0a;
+  border:1px solid rgba(157,255,46,.55);color:var(--neon);
   border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--neon)}
-.hero h1{font-size:clamp(30px,8vw,54px);margin:18px 0 16px;overflow-wrap:break-word}
+.pill .dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--neon)}
+.hero h1{font-size:clamp(29px,7.6vw,54px);margin:18px 0 16px;overflow-wrap:break-word}
 .hero h1 .hl{color:var(--neon)}
 .hero .sub{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:34em}
 .hero .sub strong{color:var(--ink)}
@@ -203,6 +204,15 @@ footer a{color:var(--neon);text-decoration:none;padding:4px 0;display:inline-blo
   padding:15px 22px;min-height:56px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .float-wa .wa-ico{width:24px;height:24px}
 
+/* mobile: sem brilho verde sobre o selo/headline do hero */
+@media (max-width:759px){
+  .hero{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .pill{font-size:12px;letter-spacing:.04em;padding:7px 12px;line-height:1.35}
+  .topbar .wrap{gap:10px}
+  .brand{gap:8px;min-width:0}
+  .brand small{letter-spacing:.08em}
+  .topbar .btn-sm{padding:10px 14px;flex:none}
+}
 @media (min-width:760px){
   .topnav{display:flex}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;padding:64px 0 72px}
